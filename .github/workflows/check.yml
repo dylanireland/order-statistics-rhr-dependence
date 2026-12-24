@@ -1,0 +1,25 @@
+name: check the theorems on small samples
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ["3.8", "3.x"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Check the theorems from the definition for all samples of at most 7 elements
+        run: python3 verify.py
+      - name: Check them again with random parameters, and the steps of the proof
+        run: python3 second_check.py

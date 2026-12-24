@@ -1,0 +1,612 @@
+% Order statistics that draw apart are less dependent in the reversed hazard rate order. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Order statistics that draw apart are less dependent in the reversed hazard rate order}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SI}{\mathrm{SI}}
+\newcommand{\RHR}{\mathrm{RHR}}
+\newcommand{\HR}{\mathrm{HR}}
+\newcommand{\Lbar}{\overline{\Lambda}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Order statistics that draw apart]{Order statistics that draw apart are less dependent\\in the reversed hazard rate order}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{62G30, 60E15, 62H20}
+\keywords{order statistics, dependence order, reversed hazard rate, copula, dispersive order, convex transform order}
+
+\begin{document}
+
+\begin{abstract}
+Let $X_{1:n}\le\dots\le X_{n:n}$ be the order statistics of a random sample from a continuous distribution. Av\'erous,
+Genest and Kochar proved in 2005 that for $i<j$ the dependence of $X_{j:n}$ on $X_{i:n}$ decreases when $i$ and $j$ draw
+apart, in the sense of an order that compares stochastic monotonicity. Kochar and Xu introduced in 2008 a stronger order,
+which is based on reversed hazard rates. They proved the corresponding statement if the ranks of the more dependent pair are
+neighbors or both pairs contain the maximum, and conjectured it in general. We prove the conjecture. The problem is reduced to
+the effect of one additional exponential variable on the distribution of an exponential order statistic. We let the scale of this
+variable grow from $0$, and the inequality that is needed at every moment follows from a chain of Riccati equations. The same
+argument gives a companion for the dependence of $X_{i:n}$ on $X_{j:n}$, with hazard rates in place of reversed hazard rates. An
+example with $n=3$ shows that the two kinds of rates cannot be exchanged. We also show that a statement about the convex
+transform order, which was suggested as a way to prove the conjecture, is false in general.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{How much does one order statistic tell about another one?}
+
+Let $X_{1:n}\le X_{2:n}\le\dots\le X_{n:n}$ be the order statistics of a random sample from a continuous distribution. If $n$
+machines are started at the same moment, then $X_{i:n}$ is the time of the $i$th breakdown. If the first breakdown comes late, we
+expect that the second one comes late as well. About the last breakdown the first one tells us less. In this sense two order
+statistics should become less dependent when their ranks draw apart.
+
+To make this precise, let $(X,Y)$ be a pair of random variables. Let $H_{[s]}$ be the distribution function of the conditional law of
+$Y$ given $X=s$, and let $\xi_p$ be the $p$-quantile of $X$. We assume that these conditional laws have no atoms. For $0<p\le q<1$ let
+\begin{equation}\label{eq:Lambda}
+  \Lambda_{p,q}=H_{[\xi_q]}\circ H_{[\xi_p]}^{-1}\quad\text{on }(0,1),\qquad\Lambda_{p,q}(1)=1 .
+\end{equation}
+If $X$ is raised from its $p$-quantile to its $q$-quantile, then an event $\{Y\le t\}$ that had the conditional probability $u$ gets the
+conditional probability $\Lambda_{p,q}(u)$. If $X$ and $Y$ are independent, then $\Lambda_{p,q}(u)=u$. If $Y$ tends to grow with $X$,
+then $\Lambda_{p,q}(u)\le u$, and the smaller $\Lambda_{p,q}(u)$ is, the more $Y$ depends on $X$. Strictly increasing transformations
+of $X$ and of $Y$ do not change $\Lambda_{p,q}$. So this function depends only on the copula of the pair, and it can be used to compare
+pairs with different marginal laws.
+
+For example, let $X$ be the smallest of three values, and let $Y$ be the middle one or the largest one. If the smallest value is
+raised from its $\frac19$-quantile to its $\frac89$-quantile, then for every continuous parent distribution
+\begin{equation}\label{eq:example}
+  \Lambda(u)=\max(0,\,4u-3)\ \text{ for }Y=X_{2:3},\qquad
+  \Lambda(u)=\max(0,\,2\sqrt u-1)^2\ \text{ for }Y=X_{3:3},
+\end{equation}
+as we show in Section~\ref{sec:reduction}. A time before which the last breakdown comes with probability $0.81$ if the first one is
+early has only the probability $0.64$ if the first one is late. For the second breakdown the probability falls from $0.81$ to $0.24$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=3.2]
+\draw[->] (0,0) -- (1.1,0) node[right] {$u$};
+\draw[->] (0,0) -- (0,1.1) node[above] {$\Lambda(u)$};
+\draw (1,0.02) -- (1,-0.02) node[below] {$1$};
+\draw (0.02,1) -- (-0.02,1) node[left] {$1$};
+\draw[dashed] (0,0) -- (1,1);
+\draw[thick] plot[domain=0.5:1,samples=50] ({\x*\x},{(2*\x-1)*(2*\x-1)});
+\draw[very thick] (0.75,0) -- (1,1);
+\node[rotate=45] at (0.3,0.37) {\small independent};
+\node[rotate=50] at (0.62,0.47) {\small $Y=X_{3:3}$};
+\node at (1.05,0.35) {\small $Y=X_{2:3}$};
+\end{tikzpicture}
+\qquad
+\begin{tabular}[b]{cccc}
+\toprule
+$u$ & $Y=X_{2:3}$ & $Y=X_{3:3}$ & quotient\\
+\midrule
+$0.64$ & $0$ & $0.36$ & $0$\\
+$0.81$ & $0.24$ & $0.64$ & $0.375$\\
+$0.9025$ & $0.61$ & $0.81$ & $0.753$\\
+$0.9604$ & $0.8416$ & $0.9216$ & $0.913$\\
+$1$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The functions \eqref{eq:example}: the smallest of three values is raised from its $\frac19$-quantile to its
+$\frac89$-quantile. The graph for $X_{2:3}$ is lower, and the quotient of the two functions increases.}\label{fig:example}
+\end{figure}
+
+\begin{definition}\label{def:orders}
+Let $\Lambda^1_{p,q}$ and $\Lambda^2_{p,q}$ be the functions \eqref{eq:Lambda} of two pairs $(X_1,Y_1)$ and $(X_2,Y_2)$.
+\begin{enumerate}
+\item[(a)] $(Y_1|X_1)\prec_{\SI}(Y_2|X_2)$ if $\Lambda^2_{p,q}(u)\le\Lambda^1_{p,q}(u)$ for all $0<p\le q<1$ and $0<u\le1$.
+\item[(b)] $(Y_1|X_1)\prec_{\RHR}(Y_2|X_2)$ if for all $0<p\le q<1$ and $0<u\le v\le1$
+\begin{equation}\label{eq:RHR}
+  \Lambda^2_{p,q}(u)\,\Lambda^1_{p,q}(v)\le\Lambda^2_{p,q}(v)\,\Lambda^1_{p,q}(u).
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+In both cases one says that $Y_1$ depends less on $X_1$ than $Y_2$ depends on $X_2$. The order (a), \emph{more stochastically
+increasing}, was defined in this form by Av\'erous, Genest and Kochar \cite{AGK}. The order (b), \emph{more RHR} for
+\emph{reversed hazard rate}, was introduced by Kochar and Xu \cite[Definition 1]{KX}, who attribute the idea to Cap\'era\`a and
+Genest \cite{CG}. (They include $q=1$, but the law of the pair does not determine the conditional law there. We take $q<1$ as in
+\cite{AGK}.) With $v=1$ one sees that (b) implies (a). Where $\Lambda^1_{p,q}>0$, condition \eqref{eq:RHR}
+says that the quotient $\Lambda^2_{p,q}/\Lambda^1_{p,q}$ is nondecreasing.
+
+There is another way to read (b). Fix $p\le q$ and a level $v$, and let $t_i$ be the $v$-quantile of $Y_i$ given that $X_i$ is at
+its $p$-quantile. If we also know that $Y_i\le t_i$, then $\Lambda^i_{p,q}(w)$ is replaced by the quotient
+$\Lambda^i_{p,q}(vw)/\Lambda^i_{p,q}(v)$, if this is defined. So (b) says that the inequality in (a) remains true if in both pairs $Y_i$ is known to lie
+below a quantile of the same level. We have such information about the machines, for instance, if an inspection shows that the later one
+of the two breakdowns has already happened.
+
+\subsection{What was known}
+
+Let $X_{1:n}\le\dots\le X_{n:n}$ and $X'_{1:n'}\le\dots\le X'_{n':n'}$ be the order statistics of two random samples, and let
+$1\le i<j\le n$ and $1\le i'<j'\le n'$. Consider the conditions
+\begin{equation}\label{eq:cond}
+  i'\le i,\qquad n-i\le n'-i',\qquad n'-j'\le n-j.
+\end{equation}
+The last two of them give $j-i\le j'-i'$. For $n=n'$ they say that $i'\le i<j\le j'$, so the ranks $i'$ and $j'$ are further
+apart than $i$ and $j$. Av\'erous, Genest and Kochar proved that \eqref{eq:cond} implies
+$(X'_{j':n'}|X'_{i':n'})\prec_{\SI}(X_{j:n}|X_{i:n})$ \cite[Proposition 2]{AGK}. (They list $j-i\le j'-i'$ as a fourth
+condition.) It follows that Kendall's tau, Spearman's rho and all other measures of concordance are at most as large for the
+first pair as for the second one \cite[Corollary 8]{AGK}. Before that, Tukey \cite{Tukey} and Kim and David \cite{KD} had
+compared covariances. At the end of \cite{AGK} the authors propose to look for conditions under which $\prec_{\SI}$ can be
+replaced by a stronger order.
+
+Kochar and Xu \cite[Theorem 1]{KX} proved that \eqref{eq:cond} implies
+$(X'_{j':n'}|X'_{i':n'})\prec_{\RHR}(X_{j:n}|X_{i:n})$ in two cases: if $j-i=1$, and if $j=n$ and $j'=n'$. They conjectured
+that the main result of \cite{AGK} ``can be generalized to the more RHR ordering'' \cite[p.~2178]{KX}, which means the following.
+
+\begin{conjecture}[Kochar and Xu {\cite[Section 5]{KX}}]\label{conj:KX}
+The conditions \eqref{eq:cond} imply $(X'_{j':n'}|X'_{i':n'})\prec_{\RHR}(X_{j:n}|X_{i:n})$ for all order statistics of
+random samples from continuous distributions.
+\end{conjecture}
+
+The smallest open case was $n=n'=4$, $i=i'=1$, $j=3$, $j'=4$. Kochar and Xu also noted that the conjecture would follow from a
+statement about the convex transform order for exponential samples. We show in Section~\ref{sec:convex} that this statement is false
+in general, and that it already fails where it would be needed for the case just mentioned. We know of no later progress. The thesis of
+Xu \cite{Xu}, which refers to \cite{KX} in Chapter 4, and the review \cite{KXreview} contain no further case.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $X_{i:n},X_{j:n}$ and $X'_{i':n'},X'_{j':n'}$ be order statistics of random samples from continuous distributions, with
+$1\le i<j\le n$ and $1\le i'<j'\le n'$. If \eqref{eq:cond} holds, then $(X'_{j':n'}|X'_{i':n'})\prec_{\RHR}(X_{j:n}|X_{i:n})$. So
+Conjecture~\ref{conj:KX} is true.
+\end{theorem}
+
+Kochar and Xu \cite[p.~2175]{KX} also define an order with hazard rates. Let $\overline H_{[s]}=1-H_{[s]}$ and
+$\Lbar_{p,q}=\overline H_{[\xi_q]}\circ\overline H_{[\xi_p]}^{-1}$, so that $\Lbar_{p,q}(u)=1-\Lambda_{p,q}(1-u)$ for $0<u<1$, and
+$\Lbar_{p,q}(1)=1$. Then $(Y_1|X_1)\prec_{\HR}(Y_2|X_2)$ means that for all $0<p\le q<1$ and $0<v\le u\le1$
+\begin{equation}\label{eq:HR}
+  \Lbar^2_{p,q}(u)\,\Lbar^1_{p,q}(v)\le\Lbar^2_{p,q}(v)\,\Lbar^1_{p,q}(u).
+\end{equation}
+So now the quotient $\Lbar^2_{p,q}/\Lbar^1_{p,q}$ is nonincreasing. This order also implies $\prec_{\SI}$. It is the right one if we
+ask how the lower one of two order statistics depends on the upper one.
+
+\begin{theorem}\label{thm:lower}
+In the situation of Theorem~\ref{thm:main} suppose that $i'\le i$, $j\le j'$ and $n'-j'\le n-j$ instead of \eqref{eq:cond}. Then
+$(X'_{i':n'}|X'_{j':n'})\prec_{\HR}(X_{i:n}|X_{j:n})$.
+\end{theorem}
+
+For $n=n'$ the assumption is again $i'\le i<j\le j'$. With $\prec_{\SI}$ in place of $\prec_{\HR}$ the statement follows from
+\cite{AGK}, because $\prec_{\SI}$ does not change if we change the signs of all variables. We show in Section~\ref{sec:exchange}
+that neither theorem remains true if $\prec_{\RHR}$ and $\prec_{\HR}$ are exchanged, already for $n=n'=3$.
+
+For the proof we take exponential samples, as in \cite{AGK} and \cite{KX}. Then $X_{j:n}-X_{i:n}$ is independent of $X_{i:n}$ and is
+distributed like a sum of independent exponential variables. Under \eqref{eq:cond} the sum for $X'_{j':n'}-X'_{i':n'}$ is obtained from
+this one by adding further variables, one at a time. We let the scale of an additional variable grow from $0$ to its final value and
+differentiate. What is needed at every moment is that a certain function of one variable is monotone (Lemma~\ref{lem:W}). This
+follows from an inequality between the derivatives of three functions, each of which drives the next one by a Riccati equation
+(Lemma~\ref{lem:P}).
+
+\section{One additional exponential variable}\label{sec:reduction}
+
+Let $E,E',E_1,E_2,\dots$ be independent standard exponential variables. For $1\le r\le N$ let $F_{r:N}$ be the distribution
+function of the $r$th order statistic of a sample of $N$ standard exponential variables. This order statistic is distributed
+like
+\begin{equation}\label{eq:sum}
+  \sum_{k=N-r+1}^N\frac{E_k}k
+\end{equation}
+(see \cite{Renyi}), and its density on $(0,\infty)$ is proportional to $(1-e^{-x})^{r-1}e^{-(N-r+1)x}$. For a distribution function
+$F$ that is $0$ on $(-\infty,0]$ and has a positive continuous density on $(0,\infty)$, and for $c\in\RR$, let
+\[
+  \Phi_F^c(u)=F\bigl(F^{-1}(u)-c\bigr)\qquad(0<u<1).
+\]
+
+Order statistics from an arbitrary continuous distribution are strictly increasing functions of the order statistics of an
+exponential sample. So for a pair of order statistics the function \eqref{eq:Lambda} does not depend on the parent law
+\cite[Lemma 6]{AGK}, and we can take the standard exponential law. It has no memory. Hence, given $X_{i:n}=s$, the difference
+$X_{j:n}-s$ has the distribution function $F=F_{j-i:n-i}$. This gives $H_{[s]}(t)=F(t-s)$ and \cite[(9)]{AGK}
+\begin{equation}\label{eq:LambdaPhi}
+  \Lambda_{p,q}=\Phi_F^c,\qquad F=F_{j-i:n-i},\qquad c=\xi_q-\xi_p\ge0,
+\end{equation}
+where $\xi_p$ and $\xi_q$ are quantiles of $F_{i:n}$. In the example above, $F_{1:3}(x)=1-e^{-3x}$ and
+$c=\frac13\log\frac{1-1/9}{1-8/9}=\log2$. With $F_{1:2}(x)=1-e^{-2x}$ and $F_{2:2}(x)=(1-e^{-x})^2$ we get \eqref{eq:example}.
+
+The following proposition is the main step. We prove it in Sections~\ref{sec:riccati} and~\ref{sec:flow}.
+
+\begin{proposition}\label{prop:one}
+Let $r\ge1$, $a>0$ and $\mu>0$ be real numbers with $\mu\ge a-1$. Let $X$ have a density on $(0,\infty)$ that is proportional to
+$(1-e^{-x})^{r-1}e^{-ax}$, let $E$ be a standard exponential variable that is independent of $X$, and let $F$ and $G$ be the
+distribution functions of $X$ and $X+E/\mu$. Then for $0<u\le v<1$
+\begin{align}
+  \Phi_F^c(u)\,\Phi_G^c(v)&\le\Phi_F^c(v)\,\Phi_G^c(u)\qquad\text{if }c>0,\label{eq:plus}\\
+  \Phi_F^c(u)\,\Phi_G^c(v)&\ge\Phi_F^c(v)\,\Phi_G^c(u)\qquad\text{if }c<0.\label{eq:minus}
+\end{align}
+\end{proposition}
+
+\begin{corollary}\label{cor:steps}
+Let $1\le r\le N$ and $1\le r'\le N'$ with $N\le N'$ and $N'-r'\le N-r$, and let $F=F_{r:N}$ and $G=F_{r':N'}$. Then for
+$c\ge c'\ge0$ and $0<u\le v<1$
+\[
+  \Phi_F^c(u)\,\Phi_G^{c'}(v)\le\Phi_F^c(v)\,\Phi_G^{c'}(u)\qquad\text{and}\qquad
+  \Phi_F^{-c}(u)\,\Phi_G^{-c'}(v)\ge\Phi_F^{-c}(v)\,\Phi_G^{-c'}(u).
+\]
+\end{corollary}
+
+\begin{proof}
+First let $c=c'>0$. We go from $(r,N)$ to $(r',N')$ by $N'-N$ steps $(r,N)\to(r+1,N+1)$, which do not change $N-r$, followed by
+$(N-r)-(N'-r')$ steps $(r,N)\to(r+1,N)$, in which $r<N$ because $r'\le N'$. By \eqref{eq:sum} a step of the first kind adds an
+independent variable $E/(N+1)$ to the order statistic, and a step of the second kind adds $E/(N-r)$. In
+Proposition~\ref{prop:one} we have $a=N-r+1$, so both rates $\mu$ are at least $a-1$, and the inequalities hold for every single
+step. They also hold for a composition of steps from $F$ to $G$ and from $G$ to $K$: we multiply the inequality for $F,G$ by the
+one for $G,K$ and divide by $\Phi_G^c(u)\Phi_G^c(v)$. In \eqref{eq:minus} all values are positive. In \eqref{eq:plus} there is nothing to
+show if $\Phi_F^c(u)=0$. Otherwise $G^{-1}(u)\ge F^{-1}(u)>c$, since every step adds a positive variable, and so $\Phi_G^c(u)$ and
+$\Phi_G^c(v)$ are positive.
+
+Now let $c>c'\ge0$. The density of $F$ is log-concave because $r\ge1$, and hence $F$ is log-concave on $(0,\infty)$, see
+\eqref{eq:logconcave} below. Therefore $x\mapsto F(x-c)/F(x-c')$ is nondecreasing on $(c',\infty)$, and
+$x\mapsto F(x+c)/F(x+c')$ is nonincreasing on $(0,\infty)$. In other words,
+\[
+  \Phi_F^c(u)\,\Phi_F^{c'}(v)\le\Phi_F^c(v)\,\Phi_F^{c'}(u),\qquad
+  \Phi_F^{-c}(u)\,\Phi_F^{-c'}(v)\ge\Phi_F^{-c}(v)\,\Phi_F^{-c'}(u).
+\]
+We multiply these inequalities by the ones for $c'$, which we already have (they are trivial if $c'=0$), and divide by
+$\Phi_F^{c'}(u)\Phi_F^{c'}(v)$ or $\Phi_F^{-c'}(u)\Phi_F^{-c'}(v)$. If $\Phi_F^{c'}(u)=0$, then $\Phi_F^c(u)=0$, and there is
+nothing to show.
+\end{proof}
+
+We also need a known fact, which says that $X'_{i':n'}$ is less dispersed than $X_{i:n}$. For exponential samples and the
+quantiles $\xi$ of $X_{i:n}$ and $\xi'$ of $X'_{i':n'}$ we have \cite[Lemma 2.1]{KKdisp}, \cite[(8)]{AGK}
+\begin{equation}\label{eq:disp}
+  \xi'_q-\xi'_p\le\xi_q-\xi_p\quad(0<p\le q<1)\qquad\text{if }i'\le i\text{ and }n-i\le n'-i'.
+\end{equation}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:lower} from Proposition~\ref{prop:one}]
+For Theorem~\ref{thm:main} we use \eqref{eq:LambdaPhi} for both pairs. Let $r=j-i$, $N=n-i$, $r'=j'-i'$ and $N'=n'-i'$. By
+\eqref{eq:cond} we have $N\le N'$ and $N'-r'=n'-j'\le n-j=N-r$, and by \eqref{eq:disp} the numbers $c=\xi_q-\xi_p$ and
+$c'=\xi'_q-\xi'_p$ satisfy $c\ge c'\ge0$. So the first inequality of Corollary~\ref{cor:steps} is \eqref{eq:RHR} for $u\le v<1$. For
+$v=1$ we let $v$ tend to $1$.
+
+For Theorem~\ref{thm:lower} we take the law of $-E$ as the parent law. Then $X_{j:n}=-Z_{n+1-j:n}$, where
+$Z_{1:n}\le\dots\le Z_{n:n}$ are the order statistics of a standard exponential sample. If $X_{j:n}=-s$, that is $Z_{n+1-j:n}=s$, then
+\[
+  \overline H_{[-s]}(-t)=P(Z_{n+1-i:n}<t\mid Z_{n+1-j:n}=s)=F(t-s),\qquad F=F_{j-i:j-1}.
+\]
+The $p$-quantile of $X_{j:n}$ is $-\eta_{1-p}$, where $\eta$ stands for the quantiles of $Z_{n+1-j:n}$. So
+$\Lbar_{p,q}=\Phi_F^{-c}$ with $c=\eta_{1-p}-\eta_{1-q}\ge0$. Let $r=j-i$, $N=j-1$, $r'=j'-i'$ and $N'=j'-1$. Then $N\le N'$ and
+$N'-r'=i'-1\le i-1=N-r$. The inequality $c\ge c'$ follows from \eqref{eq:disp}, applied to the ranks $n+1-j$ and $n'+1-j'$,
+since $n'+1-j'\le n+1-j$ and $j-1\le j'-1$. So the second inequality of Corollary~\ref{cor:steps} is \eqref{eq:HR}, with the
+names $u$ and $v$ exchanged. For $u=1$ in \eqref{eq:HR} we take a limit again.
+\end{proof}
+
+\section{A chain of Riccati equations}\label{sec:riccati}
+
+In this section $r\ge1$, $a>0$ and $\kappa>0$ are real numbers with $\kappa\ge a-1$, and $f(x)=C(1-e^{-x})^{r-1}e^{-ax}$ is the
+density of $X$ on $(0,\infty)$. Let $g$ be the density of $X+E/\kappa$, let $G$ be its distribution function, and let $h$ be the
+density of $X+(E+E')/\kappa$. All functions are considered on $(0,\infty)$, where $f,g,h$ are positive and smooth. We have
+$g(y)=\kappa\int_0^yf(x)e^{-\kappa(y-x)}\,dx$, and $h$ arises from $g$ in the same way. So $g'=\kappa(f-g)$ and $h'=\kappa(g-h)$. Let
+\[
+  Q_0=\kappa+\frac{f'}f,\qquad Q_1=\kappa\,\frac fg,\qquad Q_2=\kappa\,\frac gh,\qquad m=\frac hg=\frac\kappa{Q_2}.
+\]
+Then $g'/g=Q_1-\kappa$ and $h'/h=Q_2-\kappa$. By logarithmic differentiation we get
+\begin{equation}\label{eq:riccati}
+  Q_1'=Q_1(Q_0-Q_1),\qquad Q_2'=Q_2(Q_1-Q_2),\qquad m'=\kappa-Q_1m .
+\end{equation}
+Let $w(y)=1/(e^y-1)$. Then $w'=-w(1+w)$ and $Q_0=(r-1)w+\kappa-a$. We put $P_k=-Q_k'$ for $k=0,1,2$, so
+\[
+  P_0=(r-1)\,w(1+w),\qquad P_1=Q_1(Q_1-Q_0),\qquad P_2=Q_2(Q_2-Q_1).
+\]
+
+\begin{lemma}\label{lem:P}
+We have $0\le P_0<P_1<P_2$ on $(0,\infty)$. In particular, $Q_1$, $Q_2$ and $Q_2-Q_1$ are strictly decreasing.
+\end{lemma}
+
+\begin{proof}
+Let $D_1=Q_1-Q_0$ and $D_2=Q_2-Q_1$. Then $D_1'=P_0-P_1$ and $D_2'=P_1-P_2$. Moreover,
+$P_0'=(r-1)\,w'(1+2w)=-(1+2w)P_0$. For $y\to0$ we have $f=Cy^{r-1}(1+O(y))$, so $g=\frac{\kappa C}r\,y^r(1+O(y))$ and
+$h=\frac{\kappa^2C}{r(r+1)}\,y^{r+1}(1+O(y))$. This gives
+\[
+  Q_k=\frac{r-1+k}y+O(1),\qquad P_k=\frac{r-1+k}{y^2}+O\Bigl(\frac1y\Bigr)\qquad(k=0,1,2).
+\]
+Hence $P_0<P_1<P_2$ near $0$.
+
+\emph{Proof of $P_0<P_1$.} If $r=1$, then $P_0=0$ and $D_1'=-Q_1D_1$. So $D_1$ has no zero. It is positive near $0$, hence
+everywhere, and $P_1=Q_1D_1>0$. Now let $r>1$, so that $P_0>0$. Suppose that $P_1-P_0$ has a zero, and let $y_0$ be the
+smallest one. At $y_0$ we have
+\[
+  (P_1-P_0)'=Q_1'D_1+Q_1D_1'-P_0'=-P_1D_1+Q_1(P_0-P_1)+(1+2w)P_0=P_0\,(1+2w-D_1).
+\]
+Since $Q_1>0$ and $Q_1D_1=P_1=P_0>0$, we have $D_1>0$, and $D_1$ is a zero of the polynomial $\chi(t)=t^2+Q_0t-P_0$, because
+$Q_1=Q_0+D_1$. As $\chi(0)<0$, this polynomial has exactly one positive zero, and it is positive to the right of it. But
+\begin{align*}
+  \chi(1+2w)&=(1+2w)\bigl(1+2w+(r-1)w+\kappa-a\bigr)-(r-1)\,w(1+w)\\
+  &=(1+2w)(1+2w+\kappa-a)+(r-1)\,w^2>0,
+\end{align*}
+since $\kappa-a\ge-1$. Therefore $D_1<1+2w$, and the derivative of $P_1-P_0$ at $y_0$ is positive. This is impossible, because
+$P_1-P_0$ is positive on $(0,y_0)$ and $0$ at $y_0$.
+
+\emph{Proof of $P_1<P_2$.} Suppose that $P_2-P_1$ has a zero, and let $y_1$ be the smallest one. At $y_1$ we have
+$Q_2D_2=P_2=P_1=Q_1D_1>P_0\ge0$. So $D_1$ and $D_2$ are positive, and $Q_1D_1=(Q_1+D_2)D_2>Q_1D_2$ shows that $D_1>D_2$. Hence at $y_1$
+\[
+  (P_2-P_1)'=-P_2D_2+Q_2(P_1-P_2)+P_1D_1-Q_1(P_0-P_1)=P_1(D_1-D_2)+Q_1(P_1-P_0)>0,
+\]
+and this is impossible for the same reason as before.
+\end{proof}
+
+\begin{lemma}\label{lem:sigma}
+Let $\rho=g/G$ and $\sigma=\kappa+\rho$. Then $\sigma\ge Q_2$.
+\end{lemma}
+
+\begin{proof}
+We use a standard fact. If a density $g$ on $(0,\infty)$ is log-concave, then its distribution function $G$ is log-concave,
+since with $g=0$ on $(-\infty,0]$ the function
+\begin{equation}\label{eq:logconcave}
+  \frac{G(y)}{g(y)}=\int_0^\infty\frac{g(y-t)}{g(y)}\,dt
+\end{equation}
+is nondecreasing in $y>0$. Our density $g$ is log-concave, because $g'/g=Q_1-\kappa$ is decreasing by Lemma~\ref{lem:P}. We put
+$G=0$ on $(-\infty,0]$ and integrate by parts:
+\[
+  \frac{h(y)}{G(y)}=\frac\kappa{G(y)}\int_0^\infty g(y-t)e^{-\kappa t}\,dt
+  =\kappa-\kappa^2\int_0^\infty\frac{G(y-t)}{G(y)}\,e^{-\kappa t}\,dt .
+\]
+Since $G$ is log-concave, the quotient $G(y-t)/G(y)$ is nondecreasing in $y>0$ for every $t\ge0$. So $h/G$ is nonincreasing. This means
+that $h'/h\le g/G$, that is, $Q_2-\kappa\le\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:W}
+For a real number $c\ne0$ let
+\[
+  W_c(y)=\rho(y-c)\,\bigl(m(y)-m(y-c)\bigr)\qquad(y>\max(0,c)).
+\]
+Then $W_c$ is strictly decreasing if $c>0$, and strictly increasing if $c<0$.
+\end{lemma}
+
+\begin{proof}
+Let $z=y-c$. We have $\rho'=\rho(g'/g-\rho)=\rho(Q_1-\sigma)$. With \eqref{eq:riccati} we get
+\begin{align*}
+  \frac{W_c'(y)}{\rho(z)}&=\bigl(Q_1(z)-\sigma(z)\bigr)\bigl(m(y)-m(z)\bigr)+Q_1(z)m(z)-Q_1(y)m(y)\\
+  &=m(y)\Bigl[Q_1(z)-Q_1(y)-\sigma(z)\Bigl(1-\frac{m(z)}{m(y)}\Bigr)\Bigr],\qquad
+  1-\frac{m(z)}{m(y)}=\frac{Q_2(z)-Q_2(y)}{Q_2(z)} .
+\end{align*}
+By Lemma~\ref{lem:sigma} we have $\sigma(z)/Q_2(z)\ge1$. Let $c>0$. Then $z<y$, and $Q_2(z)-Q_2(y)>0$ by Lemma~\ref{lem:P}. So the
+expression in square brackets is at most
+\[
+  Q_1(z)-Q_1(y)-Q_2(z)+Q_2(y)=(Q_2-Q_1)(y)-(Q_2-Q_1)(z),
+\]
+and this is negative because $Q_2-Q_1$ is strictly decreasing. If $c<0$, then $z>y$ and $Q_2(z)-Q_2(y)<0$. Now the expression in
+square brackets is at least as large as the right side, which is positive in this case.
+\end{proof}
+
+\section{The scale of the additional variable grows}\label{sec:flow}
+
+\begin{proof}[Proof of Proposition~\ref{prop:one}]
+For $\theta\ge0$ let $G_\theta$ be the distribution function of $X+\theta E$. So $G_0=F$ and $G_{1/\mu}=G$. For
+$0<\theta\le1/\mu$ we use the notation of Section~\ref{sec:riccati} with $\kappa=1/\theta$, and we write $g_\theta$, $h_\theta$,
+$m_\theta$ and $\rho_\theta$. The condition $\kappa\ge a-1$ is satisfied, because $\kappa\ge\mu$.
+
+The density $f$ is bounded, since $r\ge1$, and we put $f=0$ on $(-\infty,0]$. The variable $E+E'$ has the density $te^{-t}$. So we can
+differentiate under the integral sign and get for $\theta>0$ and $y>0$
+\[
+  \frac{\partial}{\partial\theta}\,G_\theta(y)=\frac{\partial}{\partial\theta}\int_0^\infty e^{-t}F(y-\theta t)\,dt
+  =-\int_0^\infty te^{-t}f(y-\theta t)\,dt=-h_\theta(y).
+\]
+Both this and $\frac\partial{\partial y}G_\theta(y)=g_\theta(y)>0$ are continuous in $(\theta,y)$. Let $0<u<1$ and
+$T_u(\theta)=G_\theta^{-1}(u)$. By the implicit function theorem $T_u$ is differentiable for $\theta>0$, and from
+$G_\theta(T_u(\theta))=u$ we get
+\[
+  T_u'(\theta)=\frac{h_\theta(T_u(\theta))}{g_\theta(T_u(\theta))}=m_\theta\bigl(T_u(\theta)\bigr).
+\]
+
+Now let $c\ne0$, and suppose that $F^{-1}(u)>c$. Since $X+\theta E\ge X$, we have $T_u(\theta)\ge F^{-1}(u)>c$. With $y=T_u(\theta)$ and
+$z=y-c>0$ we obtain
+\begin{equation}\label{eq:flow}
+  \frac d{d\theta}\log G_\theta\bigl(T_u(\theta)-c\bigr)=\frac{-h_\theta(z)+g_\theta(z)\,m_\theta(y)}{G_\theta(z)}
+  =\rho_\theta(z)\bigl(m_\theta(y)-m_\theta(z)\bigr)=W_c(y),
+\end{equation}
+where $W_c$ is the function of Lemma~\ref{lem:W} for $\kappa=1/\theta$. Let $u<v<1$. Then $T_u(\theta)<T_v(\theta)$. By
+Lemma~\ref{lem:W} the function
+\[
+  \theta\mapsto\log G_\theta\bigl(T_u(\theta)-c\bigr)-\log G_\theta\bigl(T_v(\theta)-c\bigr)
+\]
+is strictly increasing on $(0,1/\mu]$ if $c>0$, and strictly decreasing if $c<0$. It is continuous at $\theta=0$, because
+$G_\theta$ tends to $F$ uniformly and so the quantiles converge as well. Its values at $\theta=0$ and at $\theta=1/\mu$ are
+$\log(\Phi_F^c(u)/\Phi_F^c(v))$ and $\log(\Phi_G^c(u)/\Phi_G^c(v))$. This proves \eqref{eq:plus} and \eqref{eq:minus} if
+$F^{-1}(u)>c$. If $F^{-1}(u)\le c$, then $c>0$ and $\Phi_F^c(u)=0$, and \eqref{eq:plus} is trivial.
+\end{proof}
+
+\section{The two kinds of rates cannot be exchanged}\label{sec:exchange}
+
+Theorem~\ref{thm:main} is false with $\prec_{\HR}$ in place of $\prec_{\RHR}$. Take $n=n'=3$, $i=i'=1$, $j=2$, $j'=3$ and the
+levels $p=\frac19$, $q=\frac89$. By \eqref{eq:example} we have for $0<u\le\frac14$, with $s=\sqrt{1-u}$,
+\[
+  \Lbar^2(u)=4u=4(1-s)(1+s),\qquad\Lbar^1(u)=1-(2s-1)^2=4s(1-s),\qquad\frac{\Lbar^2(u)}{\Lbar^1(u)}=1+\frac1{\sqrt{1-u}} .
+\]
+This quotient is strictly increasing on $(0,\frac14]$, but for $\prec_{\HR}$ it would have to be nonincreasing.
+
+Theorem~\ref{thm:lower} is false with $\prec_{\RHR}$ in place of $\prec_{\HR}$. Take $n=n'=3$, $j=j'=3$, $i=2$, $i'=1$ and the same
+levels. By the proof of Theorem~\ref{thm:lower} we have $\Lbar^2=\Phi_F^{-c}$ and $\Lbar^1=\Phi_G^{-c}$ with $F=F_{1:2}$,
+$G=F_{2:2}$ and $c=\frac13\log\frac{8/9}{1/9}=\log2$. For $0<u<1$ and $s=\sqrt{1-u}$ this gives
+\[
+  \Lambda^2(u)=1-\Lbar^2(1-u)=\tfrac14u=\tfrac14(1-s)(1+s),\qquad
+  \Lambda^1(u)=1-\tfrac14(1+s)^2=\tfrac14(1-s)(3+s).
+\]
+The quotient $\Lambda^2/\Lambda^1=(1+s)/(3+s)$ is strictly decreasing in $u$, but for $\prec_{\RHR}$ it would have to be
+nondecreasing.
+
+\section{The convex transform order}\label{sec:convex}
+
+A variable $X$ with distribution function $F$ is smaller than a variable $Y$ with distribution function $G$ in the \emph{convex
+transform order}, written $X\le_cY$, if $G^{-1}\circ F$ is convex on $(0,\infty)$. Let $X_{i:n}$ now stand for order
+statistics of standard exponential samples. Kochar and Xu \cite[Lemma 1]{KX} showed that the first inequality of
+Corollary~\ref{cor:steps} holds for $c=c'$ if $X_{r':N'}\le_cX_{r:N}$. They remarked that Conjecture~\ref{conj:KX} would follow if
+$X_{j:m}\le_cX_{i:n}$ were true whenever $i\le j$ and $m-j\le n-i$ \cite[p.~2178]{KX}. For $i=1$, and for $i=n$ and $j=m$, it is true
+\cite[Lemma 2]{KX}.
+
+\begin{proposition}\label{prop:convex}
+If $2\le i\le j\le m$ and $m-j<n-i$, then $X_{j:m}\le_cX_{i:n}$ is false.
+\end{proposition}
+
+\begin{proof}
+Let $F$ and $G$ be the distribution functions of $X_{j:m}$ and $X_{i:n}$, let $b=m-j+1$ and $d=n-i+1$, so $b<d$, and let
+$y(x)=G^{-1}(F(x))$. From the densities we get constants $B,D>0$ such that for $x\to\infty$ and $y\to\infty$
+\[
+  1-F(x)=Be^{-bx}\bigl(1+O(e^{-x})\bigr),\qquad 1-G(y)=De^{-dy}\Bigl(1-\frac{(i-1)d}{d+1}\,e^{-y}+O(e^{-2y})\Bigr).
+\]
+The two sides are equal for $y=y(x)$. Taking logarithms we find
+\[
+  y(x)=\ell(x)-\frac{i-1}{d+1}\,e^{-y(x)}+O\bigl(e^{-2y(x)}\bigr)+O(e^{-x}),\qquad\ell(x)=\frac bd\,x+\frac1d\log\frac DB .
+\]
+In particular $y-\ell$ is bounded, and since $b<d$, the term $e^{-x}$ is of smaller order than $e^{-y(x)}$. So $y(x)-\ell(x)$ tends
+to $0$ for $x\to\infty$, and because of $i\ge2$ it is negative for all large $x$. If $y$ were convex, then $y-\ell$ would be
+convex with limit $0$ at infinity. Such a function is nonincreasing and hence nonnegative.
+\end{proof}
+
+For Conjecture~\ref{conj:KX} the statement would be needed with $j'-i'$, $n'-i'$, $j-i$, $n-i$ in the place of $j,m,i,n$. By
+Proposition~\ref{prop:convex} it fails as soon as $j-i\ge2$ and $n'-j'<n-j$. For samples of the same size this means that it
+fails whenever $j-i\ge2$ and $j<j'$.
+
+In the smallest case $n=n'=4$, $i=i'=1$, $j=3$, $j'=4$ we would need $X_{3:3}\le_cX_{2:3}$. Here is a direct check. With
+$\alpha=e^{-x}$ and $\beta=e^{-y}$ the equation $P(X_{3:3}>x)=P(X_{2:3}>y)$ becomes
+$3\alpha-3\alpha^2+\alpha^3=3\beta^2-2\beta^3$, and the right side increases with $\beta\in(0,1)$. We take the three points
+$x=\log25,\,\log100,\,\log400$, which are equally spaced, so $\alpha=\frac1{25},\frac1{100},\frac1{400}$. The left side is
+$0.115264$, $0.029701$ and $0.00748126\dots$, and the solutions satisfy $\beta_1>0.211$, $\beta_2<0.1032$ and $\beta_3>0.0508$.
+Hence $\beta_1\beta_3>0.01071>0.01066>\beta_2^2$, that is, $\frac12(y_1+y_3)<y_2$. So $y$ is not a convex function of $x$.
+
+\section{Consequences and open questions}\label{sec:open}
+
+For order statistics of samples from continuous distributions Theorem~\ref{thm:main} contains the following statements.
+\begin{enumerate}
+\item[(a)] $(X_{k:n}|X_{i:n})\prec_{\RHR}(X_{j:n}|X_{i:n})$ and
+$(X_{k:n}|X_{i:n})\prec_{\RHR}(X_{k:n}|X_{j:n})$ for $1\le i<j<k\le n$.
+\item[(b)] $(X_{j+1:n+1}|X_{i:n+1})\prec_{\RHR}(X_{j:n}|X_{i:n})\prec_{\RHR}(X_{j+1:n+1}|X_{i+1:n+1})$ for $1\le i<j\le n$.
+\end{enumerate}
+In \cite[Corollary 1]{KX} there are the cases $j=i+1$ of the first statement in (a), $k=n$ of the second one, and $j=n$ of the
+first statement in (b). The versions with $\prec_{\SI}$, and the inequalities for Kendall's tau, Spearman's rho and other measures of
+concordance that follow from them, are known from \cite{AGK} and are not new. New are the statements that need the stronger order, for
+instance the comparison of laws that are truncated from above, which we described after Definition~\ref{def:orders}.
+
+The theorem also extends to \emph{generalized order statistics} $X(1)\le\dots\le X(n)$ in the sense of Kamps \cite{Kamps} with parameters
+$k>0$ and $m_1=\dots=m_{n-1}=m>-1$, because $r$ and $a$ in Proposition~\ref{prop:one} need not be integers. For exponential samples
+$(m+1)(X(j)-X(i))$ is independent of $X(i)$ and has a density proportional to $(1-e^{-x})^{r-1}e^{-ax}$ with $r=j-i$ and
+$a=\lambda+n-j$, where $\lambda=k/(m+1)$, and the steps in the proof of Corollary~\ref{cor:steps} add variables with the rates
+$\lambda+n-i$ and $a-1\ge\lambda$. Hence \eqref{eq:cond} implies $(X'(j')|X'(i'))\prec_{\RHR}(X(j)|X(i))$ for two such families with the
+same $m$ and $k$. With $\prec_{\SI}$ this is a case of \cite[Theorem 2.1]{KKgos}. For $k$-records, where $m=-1$, it was proved in
+\cite[Theorem 2]{KX}. Ordinary order statistics have $k=1$ and $m=0$.
+
+Finally we vary the size of the sample. If $i'>i$, then $\prec_{\SI}$ fails: when $p$ and $q$ tend to $0$ with a fixed quotient
+$q/p>1$, the differences $\xi_q-\xi_p$ and $\xi'_q-\xi'_p$ are of the orders $p^{1/i}$ and $p^{1/i'}$, and the second one becomes too
+large. So the first condition in \eqref{eq:cond} is necessary even for $\prec_{\SI}$. The second one is not. It is violated in the
+following statement.
+
+\begin{proposition}\label{prop:size}
+For $1\le i<j\le n$ we have $(X_{j:n}|X_{i:n})\prec_{\SI}(X_{j:n+1}|X_{i:n+1})$.
+\end{proposition}
+
+\begin{proof}
+We take exponential samples and put $M=n-i$, $r=j-i$ and $\beta=(M+1)/(M+2)$. By \eqref{eq:sum} the variables $\beta X_{i:n}$ and
+$X_{i:n+1}$ are distributed like the sums of $\frac\beta kE_k$ and of $\frac1{k+1}E_k$ over $M<k\le n$. We have
+$\frac\beta k\le\frac1{k+1}$ for these $k$, and $\frac\beta k\ge\frac1{k+1}$ for $k\le M+1$. If the scales of the terms in a sum of
+independent exponential variables decrease, then the sum becomes less dispersed \cite[Lemma 4]{AGK}. So the differences $c'$ and $c$
+of the $q$- and the $p$-quantile of $X_{i:n}$ and of $X_{i:n+1}$ satisfy $\beta c'\le c$. In the same way, a variable with the
+distribution function $F=F_{r:M+1}$ is less dispersed than $\beta$ times a variable with the distribution function $G=F_{r:M}$, because
+now the sums run over $M-r<k\le M$. Hence $\Phi_F^c(u)\le G\bigl(G^{-1}(u)-c/\beta\bigr)\le\Phi_G^{c'}(u)$ for $0<u<1$, and the claim
+follows from \eqref{eq:LambdaPhi}.
+\end{proof}
+
+So for fixed ranks the dependence grows with $n$. In particular, Kendall's tau of $X_{i:n}$ and $X_{j:n}$ does not decrease when $n$ grows.
+Av\'erous, Genest and Kochar saw this in their tables, proved it in special cases and left it open in general \cite[p.~169]{AGK}. The
+following questions remain.
+
+\begin{enumerate}
+\item[(1)] Do the orders $\prec_{\SI}$ and $\prec_{\RHR}$ agree for pairs of order statistics? If so, then Proposition~\ref{prop:size}
+is true with $\prec_{\RHR}$. In numerical tests we found no pairs for which they differ.
+\item[(2)] For which sums $X$ of independent exponential variables, and for which $\mu>0$, is Proposition~\ref{prop:one} true? Not for
+all: if $X$ is the sum of $100$ standard exponential variables, $\mu=1/1000$ and $c=5$, then $\Phi_F^c/\Phi_G^c$ falls from $0.290$ at
+$u=0.001$ to $0.267$ at $u=0.02$. An answer would help with generalized order statistics whose parameters $m_l$ are not all equal.
+\item[(3)] For independent exponential variables with different rates Kochar \cite{Kochar} showed that $X_{j:n}$ depends less on
+$X_{1:n}$ than in the case of equal rates, in the sense of $\prec_{\SI}$. Is this true for $\prec_{\RHR}$?
+\end{enumerate}
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs accompany this paper as ancillary files. They need no packages and run for less than a minute each. The proofs
+do not use them.
+
+The program \file{verify.py} works from the definitions with a uniform parent law. It encloses every real quantity between two whole
+multiples of $2^{-128}$, so an inequality that passes the test is proved for the levels in question. It confirms \eqref{eq:RHR} and
+\eqref{eq:HR} for $n,n'\le7$ at $5$ levels for $p,q$ and $8$ levels for $u,v$. For \eqref{eq:RHR} these are $616$ pairs of triples
+$(i,j,n)$, $(i',j',n')$ with \eqref{eq:cond}, of which $169$ are not covered by \cite[Theorem 1]{KX}. The program finds failures if one of
+the conditions \eqref{eq:cond} is dropped, and it checks the numbers in Figure~\ref{fig:example} and at the end of
+Section~\ref{sec:convex}.
+
+The program \file{second\_check.py} shares no code with the first one. It takes exponential samples and decimal numbers with $60$
+digits. It tests the theorems for $500$ random choices of all parameters with $n,n'\le12$, the lemmas of Section~\ref{sec:riccati} for
+$210$ choices of $r$, $a$, $\kappa$, of which $61$ have $\kappa=a-1$, equation \eqref{eq:flow} and Proposition~\ref{prop:one} for $70$
+choices, and Proposition~\ref{prop:convex} for $m,n\le6$. For the questions above it checks the numbers in (2), and it compares
+$\prec_{\SI}$ and $\prec_{\RHR}$ for all $n,n'\le6$ on a grid of levels.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{AGK}
+J. Av\'erous, C. Genest, and S. C. Kochar, On the dependence structure of order statistics, \emph{J. Multivariate Anal.}
+\textbf{94} (2005), 159-171. \href{https://doi.org/10.1016/j.jmva.2004.03.004}{doi:10.1016/j.jmva.2004.03.004}.
+
+\bibitem{CG}
+P. Cap\'era\`a and C. Genest, Concepts de d\'ependance et ordres stochastiques pour des lois bidimensionnelles, \emph{Canad. J.
+Statist.} \textbf{18} (1990), 315-326.
+
+\bibitem{Kamps}
+U. Kamps, A concept of generalized order statistics, \emph{J. Statist. Plann. Inference} \textbf{48} (1995), 1-23.
+
+\bibitem{KKdisp}
+B.-E. Khaledi and S. Kochar, On dispersive ordering between order statistics in one-sample and two-sample problems,
+\emph{Statist. Probab. Lett.} \textbf{46} (2000), 257-261.
+
+\bibitem{KKgos}
+B.-E. Khaledi and S. Kochar, Dependence orderings for generalized order statistics, \emph{Statist. Probab. Lett.} \textbf{73}
+(2005), 357-367. \href{https://doi.org/10.1016/j.spl.2005.04.023}{doi:10.1016/j.spl.2005.04.023}.
+
+\bibitem{KD}
+S. H. Kim and H. A. David, On the dependence structure of order statistics and concomitants of order statistics, \emph{J.
+Statist. Plann. Inference} \textbf{24} (1990), 363-368.
+
+\bibitem{Kochar}
+S. Kochar, Dependence comparisons of order statistics in the proportional hazards model, \emph{Probab. Engrg. Inform. Sci.}
+\textbf{37} (2023), 730-736. \href{https://arxiv.org/abs/2202.07874}{arXiv:2202.07874}.
+
+\bibitem{KX}
+S. Kochar and M. Xu, A new dependence ordering with applications, \emph{J. Multivariate Anal.} \textbf{99} (2008), 2172-2184.
+\href{https://doi.org/10.1016/j.jmva.2008.02.009}{doi:10.1016/j.jmva.2008.02.009}.
+
+\bibitem{KXreview}
+S. Kochar and M. Xu, Dependence among order statistics - a review and some recent results, \emph{J. Indian Statist. Assoc.}
+\textbf{51} (2013), 113-135.
+
+\bibitem{Renyi}
+A. R\'enyi, On the theory of order statistics, \emph{Acta Math. Acad. Sci. Hungar.} \textbf{4} (1953), 191-231.
+
+\bibitem{Tukey}
+J. W. Tukey, A problem of Berkson, and minimum variance orderly estimators, \emph{Ann. Math. Statist.} \textbf{29} (1958),
+588-592.
+
+\bibitem{Xu}
+M. Xu, \emph{Stochastic orders in heterogeneous samples with applications}, Ph.D. thesis, Portland State University, 2010.
+\href{https://doi.org/10.15760/etd.391}{doi:10.15760/etd.391}.
+
+\end{thebibliography}
+
+\end{document}

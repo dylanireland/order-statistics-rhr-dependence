@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Order statistics that draw apart are less dependent in the reversed hazard rate order"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In 2008 Kochar and Xu conjectured that the dependence between two order statistics of a random sample decreases
+  when their ranks draw apart, in the sense of the more RHR (reversed hazard rate) order. This repository has a paper
+  that proves the conjecture and two programs that check it for small samples. Not peer reviewed. The programs are
+  under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International License
+  (CC BY 4.0).
+keywords:
+  - order statistics
+  - dependence order
+  - copula
+  - reversed hazard rate
+  - exponential distribution
