@@ -5,6 +5,8 @@ By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: ple
 In 2008 S. Kochar and M. Xu conjectured that a theorem on the dependence between the ranked values of a sample
 holds in a stronger sense [1]. The paper in this repository, [paper.tex](paper.tex), proves the conjecture.
 
+The paper is on Hexagon: [hexagon:2612.11873](https://hexagonmath.org/2612.11873).
+
 ## The question
 
 Start n equal machines at the same moment and write down when they break: the first one, the second one, and so on
