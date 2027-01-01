@@ -80,6 +80,11 @@ The programs only cover examples. That the statement holds in general rests on t
   apart, and for two pairs that both contain the last breakdown, and conjectured the general case. They also proved it for
   record values.
 - B.-E. Khaledi and S. Kochar [3] extended the theorem of 2005 to generalized order statistics.
+- I. Arab, M. Hadjikyriakou and P. E. Oliveira [4] gave in 2019 a general test which shows that two distributions cannot
+  be compared in the convex transform order. It already covers a part of the cases in which the other statement named by Kochar and Xu
+  is false, among them the smallest one.
+- S. Kochar and F. L. Spizzichino [5] proved that the second value depends more on the first one when the sample is larger. The
+  paper has this for any two ranks, in the sense of the comparison of 2005.
 
 How the work was made is stated in the Acknowledgments of the paper.
 
@@ -89,6 +94,10 @@ How the work was made is stated in the Acknowledgments of the paper.
    statistics](https://doi.org/10.1016/j.jmva.2004.03.004), *Journal of Multivariate Analysis* 94 (2005), 159-171.
 3. B.-E. Khaledi and S. Kochar, [Dependence orderings for generalized order
    statistics](https://doi.org/10.1016/j.spl.2005.04.023), *Statistics and Probability Letters* 73 (2005), 357-367.
+4. I. Arab, M. Hadjikyriakou and P. E. Oliveira, [Non-comparability with respect to the convex transform order with
+   applications](https://arxiv.org/abs/1909.03024), *Journal of Applied Probability* 57 (2020), 1339-1348.
+5. S. Kochar and F. L. Spizzichino, [Dependence among order statistics for time-transformed exponential
+   models](https://doi.org/10.1017/S0269964823000190), *Probability in the Engineering and Informational Sciences* 38 (2024), 387-402.
 
 The paper has the full list of references.
 

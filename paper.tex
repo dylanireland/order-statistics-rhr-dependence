@@ -470,7 +470,13 @@ to $0$ for $x\to\infty$, and because of $i\ge2$ it is negative for all large $x$
 convex with limit $0$ at infinity. Such a function is nonincreasing and hence nonnegative.
 \end{proof}
 
-For Conjecture~\ref{conj:KX} the statement would be needed with $j'-i'$, $n'-i'$, $j-i$, $n-i$ in the place of $j,m,i,n$. By
+The proof only uses the behavior of $y$ at infinity. Arab, Hadjikyriakou and Oliveira \cite{AHO} had the same idea before, in 2019. They
+showed that an increasing function $y$ on $(0,\infty)$ with $y(0)=0$ and $y(x)-(sx+t)\to0$ for $x\to\infty$ is not convex if $t>0$, or if
+$t=0$ and $y(x)\ne sx$ for some $x$, and they applied this to the maxima of samples. Here $t=\frac1d\log\frac DB$ with $D=\binom n{i-1}$ and
+$B=\binom m{j-1}$. So the cases of Proposition~\ref{prop:convex} with $\binom n{i-1}\ge\binom m{j-1}$ follow from their criterion. For
+$t<0$ it says nothing about convexity, and we need the next term of the expansion.
+
+For Conjecture~\ref{conj:KX} the statement $X_{j:m}\le_cX_{i:n}$ would be needed with $j'-i'$, $n'-i'$, $j-i$, $n-i$ in the place of $j,m,i,n$. By
 Proposition~\ref{prop:convex} it fails as soon as $j-i\ge2$ and $n'-j'<n-j$. For samples of the same size this means that it
 fails whenever $j-i\ge2$ and $j<j'$.
 
@@ -522,6 +528,9 @@ now the sums run over $M-r<k\le M$. Hence $\Phi_F^c(u)\le G\bigl(G^{-1}(u)-c/\be
 follows from \eqref{eq:LambdaPhi}.
 \end{proof}
 
+For $i=1$ and $j=2$ this is contained in a theorem of Kochar and Spizzichino \cite[Theorem 4.2(b)]{KS}. They consider variables with a
+Schur-constant joint survival function, and independent standard exponential variables are an example.
+
 So for fixed ranks the dependence grows with $n$. In particular, Kendall's tau of $X_{i:n}$ and $X_{j:n}$ does not decrease when $n$ grows.
 Av\'erous, Genest and Kochar saw this in their tables, proved it in special cases and left it open in general \cite[p.~169]{AGK}. The
 following questions remain.
@@ -543,7 +552,7 @@ do not use them.
 
 The program \file{verify.py} works from the definitions with a uniform parent law. It encloses every real quantity between two whole
 multiples of $2^{-128}$, so an inequality that passes the test is proved for the levels in question. It confirms \eqref{eq:RHR} and
-\eqref{eq:HR} for $n,n'\le7$ at $5$ levels for $p,q$ and $8$ levels for $u,v$. For \eqref{eq:RHR} these are $616$ pairs of triples
+\eqref{eq:HR} for $n,n'\le7$ at $5$ levels for $p,q$ and $8$ levels for $u,v$. For \eqref{eq:RHR} these are $616$ pairs of different triples
 $(i,j,n)$, $(i',j',n')$ with \eqref{eq:cond}, of which $169$ are not covered by \cite[Theorem 1]{KX}. The program finds failures if one of
 the conditions \eqref{eq:cond} is dropped, and it checks the numbers in Figure~\ref{fig:example} and at the end of
 Section~\ref{sec:convex}.
@@ -560,6 +569,10 @@ full responsibility for the contents.
 
 \begin{thebibliography}{99}
 \raggedright
+
+\bibitem{AHO}
+I. Arab, M. Hadjikyriakou, and P. E. Oliveira, Non-comparability with respect to the convex transform order with applications,
+\emph{J. Appl. Probab.} \textbf{57} (2020), 1339-1348. \href{https://arxiv.org/abs/1909.03024}{arXiv:1909.03024}.
 
 \bibitem{AGK}
 J. Av\'erous, C. Genest, and S. C. Kochar, On the dependence structure of order statistics, \emph{J. Multivariate Anal.}
@@ -591,6 +604,10 @@ S. Kochar, Dependence comparisons of order statistics in the proportional hazard
 \bibitem{Ko}
 S. C. Kochar, \emph{Stochastic Comparisons with Applications: In Order Statistics and Spacings}, Springer, Cham, 2022.
 \href{https://doi.org/10.1007/978-3-031-12104-3}{doi:10.1007/978-3-031-12104-3}.
+
+\bibitem{KS}
+S. Kochar and F. L. Spizzichino, Dependence among order statistics for time-transformed exponential models, \emph{Probab. Engrg.
+Inform. Sci.} \textbf{38} (2024), 387-402. \href{https://doi.org/10.1017/S0269964823000190}{doi:10.1017/S0269964823000190}.
 
 \bibitem{KX}
 S. Kochar and M. Xu, A new dependence ordering with applications, \emph{J. Multivariate Anal.} \textbf{99} (2008), 2172-2184.
